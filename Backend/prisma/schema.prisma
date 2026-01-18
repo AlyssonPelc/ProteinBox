@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model acessos {
+  id               Int      @id @default(autoincrement())
+  cliente          String   @db.VarChar(100)
+  valor            Decimal  @db.Decimal(10, 2)
+  metodo_pagamento String   @db.VarChar(20)
+  data             DateTime @db.Date
+}
+
+model produtos {
+  id         Int      @id @default(autoincrement())
+  nome       String   @db.VarChar(100)
+  quantidade Int      @default(0)
+  vendas     vendas[]
+}
+
+model vendas {
+  id               Int      @id @default(autoincrement())
+  cliente          String   @db.VarChar(100)
+  produto_id       Int
+  valor            Decimal  @db.Decimal(10, 2)
+  custo            Decimal? @db.Decimal(10, 2)
+  metodo_pagamento String   @db.VarChar(20)
+  data             DateTime @db.Date
+  produtos         produtos @relation(fields: [produto_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_produto")
+}
